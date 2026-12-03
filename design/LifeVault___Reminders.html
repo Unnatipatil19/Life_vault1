@@ -1,0 +1,323 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LifeVault — Reminders</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="0b84317da78b9a6f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#2D6A4F',
+        'on-success': '#FFFFFF',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#7B4400',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#9A5B13',
+        'light-on-primary-container': '#FFE7D5',
+        'light-secondary': '#1960A3',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#7DB6FF',
+        'light-on-secondary-container': '#00477F',
+        'light-tertiary': '#005878',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#00729A',
+        'light-on-tertiary-container': '#D7EEFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F5',
+        'light-on-background': '#211A15',
+        'light-surface': '#FFF8F5',
+        'light-surface-dim': '#E5D8CE',
+        'light-surface-bright': '#FFF8F5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF1E8',
+        'light-surface-container': '#F9EBE2',
+        'light-surface-container-high': '#F4E6DC',
+        'light-surface-container-highest': '#EEE0D7',
+        'light-on-surface': '#211A15',
+        'light-surface-variant': '#F4DFCE',
+        'light-on-surface-variant': '#524438',
+        'light-outline': '#857466',
+        'light-outline-variant': '#D7C3B3',
+        'light-inverse-surface': '#372F29',
+        'light-inverse-on-surface': '#FCEEE5',
+        'light-inverse-primary': '#FFB875',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#FFB875',
+        'dark-on-primary': '#4B2800',
+        'dark-primary-container': '#9A5B13',
+        'dark-on-primary-container': '#FFE7D5',
+        'dark-secondary': '#A2C9FF',
+        'dark-on-secondary': '#00315C',
+        'dark-secondary-container': '#015699',
+        'dark-on-secondary-container': '#A8CCFF',
+        'dark-tertiary': '#80D0FC',
+        'dark-on-tertiary': '#003549',
+        'dark-tertiary-container': '#00729A',
+        'dark-on-tertiary-container': '#D7EEFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#18120D',
+        'dark-on-background': '#EEE0D7',
+        'dark-surface': '#18120D',
+        'dark-surface-dim': '#18120D',
+        'dark-surface-bright': '#403831',
+        'dark-surface-container-lowest': '#130D08',
+        'dark-surface-container-low': '#211A15',
+        'dark-surface-container': '#251E19',
+        'dark-surface-container-high': '#302923',
+        'dark-surface-container-highest': '#3B332D',
+        'dark-on-surface': '#EEE0D7',
+        'dark-surface-variant': '#524438',
+        'dark-on-surface-variant': '#D7C3B3',
+        'dark-outline': '#A08D7F',
+        'dark-outline-variant': '#524438',
+        'dark-inverse-surface': '#EEE0D7',
+        'dark-inverse-on-surface': '#372F29',
+        'dark-inverse-primary': '#8C5005',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Newsreader"', 'sans-serif'],
+        'headline': ['"Newsreader"', 'sans-serif'],
+        'title': ['"Source Sans 3"', 'sans-serif'],
+        'body': ['"Source Sans 3"', 'sans-serif'],
+        'label': ['"Source Sans 3"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..700&amp;family=Source+Code+Pro:wght@400..600&amp;family=Source+Sans+3:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container">
+
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top App Shell -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-8">
+          <a href="../dashboard/LifeVaultDashboard.html" class="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-light-primary text-light-on-primary">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">book_2</span>
+            </span>
+            <span class="font-headline text-headline-md text-light-on-surface">LifeVault</span>
+          </a>
+
+          <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-1">
+            <a href="../dashboard/LifeVaultDashboard.html" class="px-3.5 py-2 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change ease-state-change">
+              Dashboard
+            </a>
+            <a href="../timeline/LifeVaultTimeline.html" class="px-3.5 py-2 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change ease-state-change">
+              Timeline
+            </a>
+            <a href="../gallery/LifeVaultGallery.html" class="px-3.5 py-2 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change ease-state-change">
+              Gallery
+            </a>
+            <a href="../capsules/LifeVaultCapsules.html" class="px-3.5 py-2 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change ease-state-change flex items-center gap-1.5">
+              <span>Time capsules</span>
+              <span class="inline-block w-2 h-2 rounded-full bg-light-secondary" aria-hidden="true"></span>
+            </a>
+            <a href="../reminders/LifeVaultReminders.html" aria-current="page" class="px-3.5 py-2 rounded-full bg-light-surface-container-high text-light-on-surface font-label text-label-lg">
+              Reminders
+            </a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <a href="../dashboard/LifeVaultDashboard.html#quick-title" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 shrink-0 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 focus-visible:ring-offset-light-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg">New</span>
+          </a>
+
+          <a href="../settings/LifeVaultSettings.html" aria-label="Rohan Sharma profile and settings" class="inline-flex items-center gap-2 p-1 rounded-full hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrA-j9o3SGpZBBKzdxWS_fx27eL1tqts915U3Fu4AyALvpVgr7dE_3-x4yxckevUjl3yDjVPP_x5PPePH4I5sy70yh8McEldOjN0s67j43w8QzxnEpBvoDrjZPxsLNyi2O7i-bJVFbpsW0tAyCLa1h3BBFVJL4eVfW9qsW6nTLun58KXFrXnvLd-b-epHePcr-OHotjqk2ZHd1E1UKwz7j4Rp5gVpdoNF29n4xsHDgmgqDvl0h4" alt="Rohan Sharma" class="w-9 h-9 rounded-full object-cover border border-light-outline-variant" data-stitch-original-src="6a94b5ed3777a9a8===../../images/avatar_rohan.jpg">
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+      <!-- Left 7 Cols: Scheduled Reminders -->
+      <section class="lg:col-span-7 flex flex-col gap-6">
+        <div class="flex flex-col gap-2">
+          <h1 class="font-headline text-display-lg-mobile md:text-display-lg text-light-on-surface">Reminders</h1>
+          <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose">
+            Important dates and memory anniversaries scheduled in your local timezone with reliable delivery.
+          </p>
+        </div>
+
+        <ul id="reminder-list" class="flex flex-col gap-4">
+          <li class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-6 shadow-sm flex flex-wrap items-center justify-between gap-4">
+            <div class="flex flex-col gap-1">
+              <span class="font-title text-title-lg text-light-on-surface">Dad&#39;s retirement dinner</span>
+              <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">12 Dec 2026 · 09:00 IST</span>
+              <span class="font-body text-body-md text-light-on-surface-variant">Email &amp; in-app notification</span>
+            </div>
+            <button type="button" class="dismiss-btn px-4 py-2 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface-variant hover:bg-light-surface-container">
+              Dismiss
+            </button>
+          </li>
+
+          <li class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-6 shadow-sm flex flex-wrap items-center justify-between gap-4">
+            <div class="flex flex-col gap-1">
+              <span class="font-title text-title-lg text-light-on-surface">Rajmachi trek anniversary</span>
+              <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">18 Aug 2027 · 08:00 IST</span>
+              <a href="../memory-detail/LifeVaultMemoryDetail.html" class="font-label text-label-sm text-light-primary hover:underline">Linked to 18 Aug 2026 memory</a>
+            </div>
+            <button type="button" class="dismiss-btn px-4 py-2 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface-variant hover:bg-light-surface-container">
+              Dismiss
+            </button>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Right 5 Cols: Add Reminder Form -->
+      <aside class="lg:col-span-5">
+        <form id="reminder-form" class="bg-light-surface-container-low border border-light-outline-variant rounded-lg p-6 flex flex-col gap-4">
+          <h2 class="font-headline text-headline-md text-light-on-surface">Add a reminder</h2>
+
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-lg text-light-on-surface">Event or milestone</span>
+            <input id="rem-title" type="text" required placeholder="e.g., Amma&#39;s birthday" class="w-full px-4 py-2.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+          </label>
+
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-lg text-light-on-surface">Date</span>
+            <input id="rem-date" type="date" required value="2027-01-15" class="w-full px-4 py-2.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-mono text-mono-md focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+          </label>
+
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-lg text-light-on-surface">Delivery channel</span>
+            <select id="rem-channel" class="w-full px-4 py-2.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary focus:outline-none">
+              <option value="Email &amp; in-app notification">Email &amp; in-app notification</option>
+              <option value="Email only">Email only</option>
+              <option value="In-app only">In-app only</option>
+            </select>
+          </label>
+
+          <button type="submit" class="w-full px-6 py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            Save reminder
+          </button>
+        </form>
+      </aside>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-light-outline-variant bg-light-surface-container-low py-6 mt-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-4">
+        <p class="font-body text-body-md text-light-on-surface-variant">LifeVault · Private personal archive</p>
+        <div class="flex items-center gap-6">
+          <a href="../settings/LifeVaultSettings.html" class="font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Data export &amp; privacy</a>
+          <a href="../settings/LifeVaultSettings.html" class="font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Help &amp; support</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const list = document.getElementById('reminder-list');
+      const form = document.getElementById('reminder-form');
+
+      if (list) {
+        list.addEventListener('click', (e) => {
+          if (e.target.classList.contains('dismiss-btn')) {
+            e.target.closest('li').remove();
+          }
+        });
+      }
+
+      if (form && list) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const title = document.getElementById('rem-title').value.trim();
+          const dateVal = document.getElementById('rem-date').value;
+          const channel = document.getElementById('rem-channel').value;
+          if (!title || !dateVal) return;
+
+          const li = document.createElement('li');
+          li.className = 'bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-6 shadow-sm flex flex-wrap items-center justify-between gap-4';
+          li.innerHTML = `
+            <div class="flex flex-col gap-1">
+              <span class="font-title text-title-lg text-light-on-surface"></span>
+              <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums"></span>
+              <span class="font-body text-body-md text-light-on-surface-variant"></span>
+            </div>
+            <button type="button" class="dismiss-btn px-4 py-2 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface-variant hover:bg-light-surface-container">Dismiss</button>
+          `;
+          li.querySelector('.font-title').textContent = title;
+          li.querySelector('.font-mono').textContent = `${dateVal} · 09:00 IST`;
+          li.querySelector('.font-body').textContent = channel;
+          list.prepend(li);
+          form.reset();
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

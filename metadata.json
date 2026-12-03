@@ -1,0 +1,6 @@
+{
+  "name": "LifeVault",
+  "description": "A private, personal memory archive combining a digital diary, chronological timeline, searchable media gallery, important-date reminders, and server-enforced Time Capsules.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

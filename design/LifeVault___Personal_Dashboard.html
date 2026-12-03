@@ -1,0 +1,597 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LifeVault — Personal Archive Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="0b84317da78b9a6f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#2D6A4F',
+        'on-success': '#FFFFFF',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#7B4400',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#9A5B13',
+        'light-on-primary-container': '#FFE7D5',
+        'light-secondary': '#1960A3',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#7DB6FF',
+        'light-on-secondary-container': '#00477F',
+        'light-tertiary': '#005878',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#00729A',
+        'light-on-tertiary-container': '#D7EEFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F5',
+        'light-on-background': '#211A15',
+        'light-surface': '#FFF8F5',
+        'light-surface-dim': '#E5D8CE',
+        'light-surface-bright': '#FFF8F5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF1E8',
+        'light-surface-container': '#F9EBE2',
+        'light-surface-container-high': '#F4E6DC',
+        'light-surface-container-highest': '#EEE0D7',
+        'light-on-surface': '#211A15',
+        'light-surface-variant': '#F4DFCE',
+        'light-on-surface-variant': '#524438',
+        'light-outline': '#857466',
+        'light-outline-variant': '#D7C3B3',
+        'light-inverse-surface': '#372F29',
+        'light-inverse-on-surface': '#FCEEE5',
+        'light-inverse-primary': '#FFB875',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#FFB875',
+        'dark-on-primary': '#4B2800',
+        'dark-primary-container': '#9A5B13',
+        'dark-on-primary-container': '#FFE7D5',
+        'dark-secondary': '#A2C9FF',
+        'dark-on-secondary': '#00315C',
+        'dark-secondary-container': '#015699',
+        'dark-on-secondary-container': '#A8CCFF',
+        'dark-tertiary': '#80D0FC',
+        'dark-on-tertiary': '#003549',
+        'dark-tertiary-container': '#00729A',
+        'dark-on-tertiary-container': '#D7EEFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#18120D',
+        'dark-on-background': '#EEE0D7',
+        'dark-surface': '#18120D',
+        'dark-surface-dim': '#18120D',
+        'dark-surface-bright': '#403831',
+        'dark-surface-container-lowest': '#130D08',
+        'dark-surface-container-low': '#211A15',
+        'dark-surface-container': '#251E19',
+        'dark-surface-container-high': '#302923',
+        'dark-surface-container-highest': '#3B332D',
+        'dark-on-surface': '#EEE0D7',
+        'dark-surface-variant': '#524438',
+        'dark-on-surface-variant': '#D7C3B3',
+        'dark-outline': '#A08D7F',
+        'dark-outline-variant': '#524438',
+        'dark-inverse-surface': '#EEE0D7',
+        'dark-inverse-on-surface': '#372F29',
+        'dark-inverse-primary': '#8C5005',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Newsreader"', 'sans-serif'],
+        'headline': ['"Newsreader"', 'sans-serif'],
+        'title': ['"Source Sans 3"', 'sans-serif'],
+        'body': ['"Source Sans 3"', 'sans-serif'],
+        'label': ['"Source Sans 3"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..700&amp;family=Source+Code+Pro:wght@400..600&amp;family=Source+Sans+3:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container">
+
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top App Shell -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-8">
+          <a href="../dashboard/LifeVaultDashboard.html" class="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-light-primary text-light-on-primary">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">book_2</span>
+            </span>
+            <span class="font-headline text-headline-md text-light-on-surface">LifeVault</span>
+          </a>
+
+          <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-1">
+            <a href="../dashboard/LifeVaultDashboard.html" aria-current="page" class="px-3.5 py-2 rounded-full bg-light-surface-container-high text-light-on-surface font-label text-label-lg">
+              Dashboard
+            </a>
+            <a href="../timeline/LifeVaultTimeline.html" class="px-3.5 py-2 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change ease-state-change">
+              Timeline
+            </a>
+            <a href="../gallery/LifeVaultGallery.html" class="px-3.5 py-2 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change ease-state-change">
+              Gallery
+            </a>
+            <a href="../capsules/LifeVaultCapsules.html" class="px-3.5 py-2 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change ease-state-change flex items-center gap-1.5">
+              <span>Time capsules</span>
+              <span class="inline-block w-2 h-2 rounded-full bg-light-secondary" aria-hidden="true"></span>
+            </a>
+            <a href="../reminders/LifeVaultReminders.html" class="px-3.5 py-2 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change ease-state-change">
+              Reminders
+            </a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div class="hidden lg:block w-64">
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="search" class="relative flex items-center">
+              <span class="material-symbols-outlined absolute left-3.5 text-light-on-surface-variant text-title-md pointer-events-none" aria-hidden="true">search</span>
+              <input id="archive-search" type="search" placeholder="Search memories..." aria-label="Search memories" class="w-full pl-10 pr-4 py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-md focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+            </label>
+          </div>
+
+          <!-- COMPONENT: button-with-icon -->
+          <button id="header-capture-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 shrink-0 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 focus-visible:ring-offset-light-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg">New</span>
+          </button>
+
+          <a href="../settings/LifeVaultSettings.html" aria-label="Rohan Sharma profile and settings" class="inline-flex items-center gap-2 p-1 rounded-full hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrA-j9o3SGpZBBKzdxWS_fx27eL1tqts915U3Fu4AyALvpVgr7dE_3-x4yxckevUjl3yDjVPP_x5PPePH4I5sy70yh8McEldOjN0s67j43w8QzxnEpBvoDrjZPxsLNyi2O7i-bJVFbpsW0tAyCLa1h3BBFVJL4eVfW9qsW6nTLun58KXFrXnvLd-b-epHePcr-OHotjqk2ZHd1E1UKwz7j4Rp5gVpdoNF29n4xsHDgmgqDvl0h4" alt="Rohan Sharma" class="w-9 h-9 rounded-full object-cover border border-light-outline-variant" data-stitch-original-src="6a94b5ed3777a9a8===../../images/avatar_rohan.jpg">
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col gap-10">
+
+      <!-- Hero Greeting & Quick Capture Prompt -->
+      <section aria-labelledby="hero-greeting" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-5 flex flex-col gap-3">
+          <div class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant">
+            <span class="material-symbols-outlined text-label-sm text-light-primary" aria-hidden="true">lock</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Private to your archive · IST (UTC+05:30)</span>
+          </div>
+          <h1 id="hero-greeting" class="font-headline text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">
+            Good evening, Rohan.
+          </h1>
+          <p class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-prose">
+            Save a quiet moment before the day slips by, or check on your sealed Time Capsules.
+          </p>
+        </div>
+
+        <div class="lg:col-span-7">
+          <form id="quick-capture-form" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-6 shadow-sm flex flex-col gap-4">
+            <div class="flex flex-col gap-1.5">
+              <label for="quick-title" class="font-label text-label-lg text-light-on-surface">Capture a memory</label>
+              <input id="quick-title" type="text" required placeholder="Give this moment a title (e.g., Sunday filter coffee at Koshy&#39;s)" class="w-full px-4 py-2.5 rounded-md bg-light-surface border border-light-outline-variant text-light-on-surface placeholder:text-light-outline font-body text-body-md focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <label for="quick-story" class="sr-only">Memory story</label>
+              <textarea id="quick-story" rows="2" placeholder="Add the story, who was there, or what you want to remember..." class="w-full px-4 py-2.5 rounded-md bg-light-surface border border-light-outline-variant text-light-on-surface placeholder:text-light-outline font-body text-body-md focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none resize-none"></textarea>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <!-- COMPONENT: chip-with-icon -->
+                <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-sm transition-colors duration-state-change ease-state-change hover:bg-light-surface-container">
+                  <span class="material-symbols-outlined text-label-lg text-light-primary" aria-hidden="true">photo_camera</span>
+                  <span data-design-text-token="label-sm">Attach photo</span>
+                </button>
+
+                <select id="quick-category" aria-label="Memory category" class="px-3.5 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-sm focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary focus:outline-none">
+                  <option value="Milestones">Milestones</option>
+                  <option value="Travel">Travel</option>
+                  <option value="Family">Family</option>
+                  <option value="Career">Career</option>
+                </select>
+
+                <span class="font-mono text-mono-sm text-light-on-surface-variant px-2 tabular-nums">03 Dec 2026</span>
+              </div>
+
+              <!-- COMPONENT: button-primary -->
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 focus-visible:ring-offset-light-surface">
+                <span data-design-text-token="label-lg">Save memory</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Horizontal Time Capsule Strip -->
+      <section aria-labelledby="capsules-heading" class="flex flex-col gap-4">
+        <div class="flex flex-wrap items-baseline justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <h2 id="capsules-heading" class="font-headline text-headline-lg text-light-on-surface">Time capsules</h2>
+            <!-- COMPONENT: badge-numeric -->
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-[24px] h-6 px-2 rounded-full bg-light-surface-container-high text-light-on-surface font-mono text-mono-sm tabular-nums">
+              <span data-design-text-token="mono-sm">2</span>
+            </span>
+          </div>
+          <a href="../capsules/LifeVaultCapsules.html" class="font-label text-label-lg text-light-primary hover:underline">Manage all capsules</a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+          <!-- Eligible / Unlocked Capsule -->
+          <!-- COMPONENT: card-action -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-6 shadow-sm flex flex-col justify-between gap-4">
+            <div class="flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <!-- COMPONENT: badge-status-unlocked -->
+                <span data-component-id="badge-status-unlocked" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-success/15 text-success font-label text-label-sm">
+                  <span class="material-symbols-outlined text-label-sm" aria-hidden="true">lock_open</span>
+                  <span data-design-text-token="label-sm">Ready to open</span>
+                </span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Sealed 01 Dec 2025</span>
+              </div>
+              <h3 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">First year in Bengaluru</h3>
+              <p class="font-mono text-mono-md text-light-on-surface-variant tabular-nums" data-design-text-token="mono-md">Unlocked 01 Dec 2026 · 08:00 IST</p>
+            </div>
+
+            <footer class="flex items-center justify-between gap-3 pt-2 border-t border-light-outline-variant">
+              <span class="font-body text-body-md text-light-on-surface-variant">1 letter · 2 photos</span>
+              <button id="open-capsule-btn" type="button" class="px-5 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                <span data-design-text-token="label-lg">Open capsule</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Locked Capsule (Zero content preview before unlock instant) -->
+          <!-- COMPONENT: card-action -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-6 shadow-sm flex flex-col justify-between gap-4">
+            <div class="flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <!-- COMPONENT: badge-status-locked -->
+                <span data-component-id="badge-status-locked" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-secondary-container/25 text-light-on-secondary-container font-label text-label-sm">
+                  <span class="material-symbols-outlined text-label-sm" aria-hidden="true">lock</span>
+                  <span data-design-text-token="label-sm">Locked</span>
+                </span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">712 days left</span>
+              </div>
+              <h3 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Letter to my 35-year-old self</h3>
+              <p class="font-mono text-mono-md text-light-secondary tabular-nums" data-design-text-token="mono-md">Unlocks 14 Nov 2028 · 09:00 IST</p>
+              <p class="font-body text-body-md text-light-on-surface-variant">Contents sealed until server unlock instant.</p>
+            </div>
+
+            <footer class="flex items-center justify-between gap-3 pt-2 border-t border-light-outline-variant">
+              <span class="font-mono text-mono-sm text-light-on-surface-variant">UTC gate active</span>
+              <button type="button" disabled class="px-4 py-2 rounded-full bg-light-surface-container-high text-light-on-surface-variant font-label text-label-lg cursor-not-allowed">
+                <span data-design-text-token="label-lg">Sealed</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Create New Capsule CTA Card -->
+          <div class="h-full bg-light-surface-container border border-dashed border-light-outline rounded-lg p-6 flex flex-col justify-between gap-4">
+            <div class="flex flex-col gap-2">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-secondary">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">hourglass_top</span>
+              </span>
+              <h3 class="font-headline text-headline-md text-light-on-surface">Write to your future self</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Seal a private letter and choose an exact opening date and time.
+              </p>
+            </div>
+            <div class="pt-2">
+              <a href="../capsules/LifeVaultCapsules.html" class="block text-center w-full px-5 py-2.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+                Seal a new capsule
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Chronological Memory Feed + Reminders Sidebar -->
+      <section aria-labelledby="timeline-heading" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+        <!-- Left 8 Cols: Chronological Memory Feed -->
+        <div class="lg:col-span-8 flex flex-col gap-6">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <h2 id="timeline-heading" class="font-headline text-headline-lg text-light-on-surface">Recent timeline</h2>
+            <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter memories by category">
+              <button data-filter="All" aria-pressed="true" type="button" class="filter-chip px-3.5 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change ease-state-change">All memories</button>
+              <button data-filter="Travel" aria-pressed="false" type="button" class="filter-chip px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">Travel</button>
+              <button data-filter="Milestones" aria-pressed="false" type="button" class="filter-chip px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">Milestones</button>
+              <button data-filter="Family" aria-pressed="false" type="button" class="filter-chip px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">Family</button>
+            </div>
+          </div>
+
+          <div id="memory-feed" class="flex flex-col gap-6">
+            <!-- Memory 1 -->
+            <!-- COMPONENT: card-elevated -->
+            <article data-category="Milestones" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="memory-card bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden shadow-sm flex flex-col">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBMGZTqNJ8tw0o5jX6wiQmfA0XQg5hZ93gy4ikvJgF2pdJnxs_IQmVLuFglkByaD7VVcUXeTVntzEB7otIPulXGv7kro5KGi5Vzqgec26E2VNu0R796KN_y0QyAtR42csJdbHC2F9vKNrjmawifgjEvsWd0QKlECvD2aEc9vxjIfnDCMqo5T_JOdLh-aYj3qLT2CLnZVxx_-Ljx9gh92qjWSmKrKCJm28ZWl8BFmIcvx0xts8C6CBbVvV5HoTie" alt="Brass house keys on a sunlit wooden dining table beside filter coffee and book boxes" class="w-full h-64 object-cover" data-stitch-original-src="9a9207c34a3a3851===../../images/memory_apartment_keys.jpg">
+              <div class="p-6 flex flex-col gap-3">
+                <header class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums" data-design-text-token="mono-md">02 Nov 2026 · Indiranagar, Bengaluru</span>
+                  <span class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">Milestones</span>
+                </header>
+                <h3 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md"><a href="../memory-detail/LifeVaultMemoryDetail.html" class="hover:text-light-primary">Keys to our Indiranagar apartment</a></h3>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty max-w-prose" data-design-text-token="body-md">
+                  Unpacked the bookshelves before assembling the bed. Brewed the first pot of filter coffee while the morning sun hit the teak dining table.
+                </p>
+              </div>
+            </article>
+
+            <!-- Memory 2 -->
+            <article data-category="Family" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="memory-card bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-6 shadow-sm flex flex-col gap-3">
+              <header class="flex flex-wrap items-center justify-between gap-2">
+                <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums" data-design-text-token="mono-md">19 Oct 2026 · Mysuru</span>
+                <span class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">Family</span>
+              </header>
+              <h3 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md"><a href="../memory-detail/LifeVaultMemoryDetail.html" class="hover:text-light-primary">Amma&#39;s 60th birthday dinner</a></h3>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty max-w-prose" data-design-text-token="body-md">
+                Three generations around the courtyard table. Dad played old Kishore Kumar records after dessert while everyone shared stories from the 1990s.
+              </p>
+            </article>
+
+            <!-- Memory 3 -->
+            <article data-category="Travel" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="memory-card bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden shadow-sm flex flex-col">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDZ0yNjUMJgm3NV7CzEq7d0FMrBEj6rDKXK4OJcRQnQEGie4C76MAmOHqEYH8Tm7Kz8YvbgAr4hvzOYElJmusR6gbDny28LmEbo3DBDyt7eb1ZJuDKx27bvGLKxkiVhdAuMFqQIuFeqZ_PoaDZ1fI_JQ5dYvCxmqzfG3lf8W4Wb7rKNrykC6edpGl9P9Dx-V3e3AAo8lgNAIgDDVCyqahqak31J9gktU0rJa6QL-PMUdK9s8A6JF0zySBAPG_8d" alt="Lush green Sahyadri mountain hills in monsoon mist near Lonavala" class="w-full h-64 object-cover" data-stitch-original-src="9ebddb6c5bc83942===../../images/memory_rajmachi_trek.jpg">
+              <div class="p-6 flex flex-col gap-3">
+                <header class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums" data-design-text-token="mono-md">18 Aug 2026 · Rajmachi Fort, Lonavala</span>
+                  <span class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">Travel</span>
+                </header>
+                <h3 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md"><a href="../memory-detail/LifeVaultMemoryDetail.html" class="hover:text-light-primary">Monsoon trek to Rajmachi Fort</a></h3>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty max-w-prose" data-design-text-token="body-md">
+                  Four hours through steady rain and valley mist. The clouds parted for ten minutes at the summit—long enough for hot chai and a quiet view.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Right 4 Cols: Reminders & Archive Summary -->
+        <aside class="lg:col-span-4 flex flex-col gap-6">
+          <!-- Upcoming Reminders -->
+          <section aria-labelledby="reminders-heading" class="bg-light-surface-container-low border border-light-outline-variant rounded-lg p-6 flex flex-col gap-4">
+            <div class="flex items-center justify-between gap-2">
+              <h2 id="reminders-heading" class="font-headline text-headline-md text-light-on-surface">Upcoming reminders</h2>
+              <a href="../reminders/LifeVaultReminders.html" class="font-label text-label-sm text-light-primary hover:underline">Add reminder</a>
+            </div>
+
+            <ul class="flex flex-col gap-3">
+              <li class="p-4 rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-1">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-title text-title-md text-light-on-surface">Dad&#39;s retirement dinner</span>
+                  <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">notifications_active</span>
+                </div>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">12 Dec 2026 · In 9 days</span>
+                <span class="font-body text-body-md text-light-on-surface-variant">Email reminder enabled</span>
+              </li>
+
+              <li class="p-4 rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-1">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-title text-title-md text-light-on-surface">Rajmachi trek anniversary</span>
+                  <span class="material-symbols-outlined text-title-md text-light-on-surface-variant" aria-hidden="true">event_repeat</span>
+                </div>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">18 Aug 2027 · Memory anniversary</span>
+                <span class="font-body text-body-md text-light-on-surface-variant">Linked to 18 Aug 2026 memory</span>
+              </li>
+            </ul>
+          </section>
+
+          <!-- Personal Archive Summary -->
+          <section aria-labelledby="archive-summary-heading" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-6 flex flex-col gap-4">
+            <h2 id="archive-summary-heading" class="font-headline text-headline-md text-light-on-surface">Your archive</h2>
+            <div class="grid grid-cols-2 gap-4">
+              <div class="p-4 rounded-md bg-light-surface-container-low flex flex-col gap-1">
+                <span class="font-mono text-headline-lg text-light-on-surface tabular-nums">42</span>
+                <span class="font-label text-label-sm text-light-on-surface-variant">Memories saved</span>
+              </div>
+              <div class="p-4 rounded-md bg-light-surface-container-low flex flex-col gap-1">
+                <span class="font-mono text-headline-lg text-light-on-surface tabular-nums">118</span>
+                <span class="font-label text-label-sm text-light-on-surface-variant">Private photos</span>
+              </div>
+            </div>
+            <p class="font-body text-body-md text-light-on-surface-variant">
+              Every memory and media file is isolated to your account. Export or delete your archive anytime in Settings.
+            </p>
+          </section>
+        </aside>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-light-outline-variant bg-light-surface-container-low py-6 mt-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-4">
+        <p class="font-body text-body-md text-light-on-surface-variant">LifeVault · Private personal archive</p>
+        <div class="flex items-center gap-6">
+          <a href="../settings/LifeVaultSettings.html" class="font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Data export &amp; privacy</a>
+          <a href="../settings/LifeVaultSettings.html" class="font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Help &amp; support</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Unlocked Time Capsule Modal -->
+  <div id="capsule-modal" role="dialog" aria-modal="true" aria-labelledby="capsule-modal-title" class="hidden fixed inset-0 z-50 bg-light-scrim/50 flex items-center justify-center p-4">
+    <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl max-w-xl w-full p-8 shadow-lg flex flex-col gap-5">
+      <div class="flex items-start justify-between gap-4">
+        <div class="flex flex-col gap-1">
+          <span class="font-mono text-mono-sm text-success">Unlocked 01 Dec 2026 · 08:00 IST</span>
+          <h3 id="capsule-modal-title" class="font-headline text-headline-lg text-light-on-surface">First year in Bengaluru</h3>
+        </div>
+        <button id="close-capsule-modal" type="button" aria-label="Close capsule" class="inline-flex items-center justify-center w-9 h-9 rounded-full hover:bg-light-surface-container text-light-on-surface-variant">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="p-5 rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-3">
+        <p class="font-body text-body-lg text-light-on-surface text-pretty">
+          Dear future me — If you are reading this on December 1st, 2026, you made it through the first full year in a new city. I hope the morning walks around Cubbon Park stuck, and that you still call home every Sunday night.
+        </p>
+        <span class="font-mono text-mono-sm text-light-outline">Written on 01 Dec 2025 · Sealed for 365 days</span>
+      </div>
+      <div class="flex justify-end">
+        <button id="done-capsule-modal" type="button" class="px-6 py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">
+          Close letter
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const filterChips = document.querySelectorAll('.filter-chip');
+      const memoryCards = document.querySelectorAll('.memory-card');
+      const searchInput = document.getElementById('archive-search');
+      const captureForm = document.getElementById('quick-capture-form');
+      const memoryFeed = document.getElementById('memory-feed');
+      const headerCaptureBtn = document.getElementById('header-capture-btn');
+      const quickTitleInput = document.getElementById('quick-title');
+
+      let activeCategory = 'All';
+
+      function applyFilters() {
+        const query = (searchInput ? searchInput.value : '').trim().toLowerCase();
+        memoryCards.forEach((card) => {
+          const cat = card.getAttribute('data-category') || '';
+          const text = card.textContent.toLowerCase();
+          const matchesCat = activeCategory === 'All' || cat === activeCategory;
+          const matchesQuery = !query || text.includes(query);
+          card.style.display = matchesCat && matchesQuery ? '' : 'none';
+        });
+      }
+
+      filterChips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          activeCategory = chip.getAttribute('data-filter') || 'All';
+          filterChips.forEach((c) => {
+            const isSelected = c === chip;
+            c.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+            c.classList.toggle('bg-light-primary', isSelected);
+            c.classList.toggle('text-light-on-primary', isSelected);
+            c.classList.toggle('bg-light-surface-container-lowest', !isSelected);
+            c.classList.toggle('border', !isSelected);
+            c.classList.toggle('border-light-outline-variant', !isSelected);
+            c.classList.toggle('text-light-on-surface-variant', !isSelected);
+          });
+          applyFilters();
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', applyFilters);
+      }
+
+      if (headerCaptureBtn && quickTitleInput) {
+        headerCaptureBtn.addEventListener('click', () => {
+          quickTitleInput.focus();
+          quickTitleInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+      }
+
+      if (captureForm && memoryFeed) {
+        captureForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const title = quickTitleInput.value.trim();
+          const story = document.getElementById('quick-story').value.trim();
+          const category = document.getElementById('quick-category').value;
+          if (!title) return;
+
+          const article = document.createElement('article');
+          article.setAttribute('data-category', category);
+          article.className = 'memory-card bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-6 shadow-sm flex flex-col gap-3';
+          article.innerHTML = `
+            <header class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">03 Dec 2026 · Saved just now</span>
+              <span class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm"></span>
+            </header>
+            <h3 class="font-headline text-headline-md text-light-on-surface"></h3>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty max-w-prose"></p>
+          `;
+          article.querySelector('span:last-child').textContent = category;
+          article.querySelector('h3').textContent = title;
+          article.querySelector('p').textContent = story || 'Saved to your private archive.';
+          memoryFeed.prepend(article);
+          captureForm.reset();
+        });
+      }
+
+      const openCapsuleBtn = document.getElementById('open-capsule-btn');
+      const capsuleModal = document.getElementById('capsule-modal');
+      const closeCapsuleBtn = document.getElementById('close-capsule-modal');
+      const doneCapsuleBtn = document.getElementById('done-capsule-modal');
+
+      function closeModal() {
+        if (capsuleModal) capsuleModal.classList.add('hidden');
+      }
+
+      if (openCapsuleBtn && capsuleModal) {
+        openCapsuleBtn.addEventListener('click', () => {
+          capsuleModal.classList.remove('hidden');
+        });
+      }
+      if (closeCapsuleBtn) closeCapsuleBtn.addEventListener('click', closeModal);
+      if (doneCapsuleBtn) doneCapsuleBtn.addEventListener('click', closeModal);
+    })();
+  </script>
+
+
+</body></html>
