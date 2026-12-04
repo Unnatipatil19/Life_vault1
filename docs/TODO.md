@@ -1,0 +1,21 @@
+# LifeVault — Implementation TODO
+
+- [x] Inspect PRD, Architecture PDF, frontend, and existing prototype server
+- [x] Create `/docs` AI context documentation
+- [x] Install `mongoose` and configure MongoDB connection
+- [x] Implement `server/config/` (`env.ts`, `database.ts`, `logger.ts`) and `server/constants/`
+- [x] Implement `server/utils/` (errors, crypto, date/timezone) and `server/middlewares/` (requestId, securityHeaders, rateLimit, auth, validate, errorHandler)
+- [x] Implement Mongoose models (`User`, `Session`, `PasswordResetToken`, `Memory`, `MediaAsset`, `TimeCapsule`, `Reminder`, `NotificationJob`, `IdempotencyKey`, `AuditEvent`)
+- [x] Implement tenant-aware repositories (`server/repositories/*`)
+- [x] Implement storage & notification integration adapters (`server/integrations/*`)
+- [x] Implement Auth, Password Reset, Profile, and Account Lifecycle modules
+- [x] Implement Memories, Media Upload/Delivery, and Gallery modules
+- [x] Implement Time Capsules (UTC gate, idempotency, attachments) module
+- [x] Implement Reminders & Async Worker (`server/jobs/*`, `server/worker.ts`)
+- [x] Implement Admin & Support operational modules
+- [x] Seed demo data idempotently when `ENABLE_DEMO_AUTH=true`
+- [x] Add automated unit & integration tests (`ARCH-01`..`ARCH-09` + P0/P1 flows)
+- [x] Verify `npm run lint`, `npm run build`, and `npm test`
+- [x] Update `README.md`, `API_CONTRACT.md`, `CHANGELOG.md`, and `TODO.md`
+- [ ] Configure external email & cloud object storage providers when selected by stakeholders (PRD OQ-03, OQ-09)
+- [ ] Run staging backup/restore drill (`mongodump` / `mongorestore`) before production launch (PRD FR-OPS-02 / ARCH-08)
