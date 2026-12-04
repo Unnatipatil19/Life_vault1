@@ -14,6 +14,13 @@ import type {
 
 let authToken: string | null = null;
 
+// In production (Vercel), API calls must go to the Render backend.
+// In development, relative paths work because Express serves both.
+const API_BASE =
+  typeof import.meta !== 'undefined' && (import.meta as { env?: { VITE_API_URL?: string } }).env?.VITE_API_URL
+    ? (import.meta as { env: { VITE_API_URL: string } }).env.VITE_API_URL.replace(/\/$/, '')
+    : '';
+
 export class ApiError extends Error {
   status: number;
   code: string;
@@ -44,7 +51,8 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
     headers.set('Content-Type', 'application/json');
   }
 
-  const res = await fetch(path, {
+  const url = `${API_BASE}${path}`;
+  const res = await fetch(url, {
     ...init,
     headers,
   });
@@ -114,7 +122,7 @@ export const api = {
   async exportArchive(): Promise<Blob> {
     const headers = new Headers();
     if (authToken) headers.set('Authorization', `Bearer ${authToken}`);
-    const res = await fetch('/api/account/export', { headers });
+    const res = await fetch(`${API_BASE}/api/account/export`, { headers });
     if (!res.ok) {
       throw new ApiError(res.status, 'EXPORT_FAILED', 'Unable to export archive right now.');
     }
