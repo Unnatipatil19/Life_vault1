@@ -16,6 +16,8 @@ export interface AppConfig {
   accountStorageQuotaBytes: number;
   runEmbeddedWorker: boolean;
   workerPollIntervalMs: number;
+  appUrl: string;
+  allowedOrigins: string[];
 }
 
 function parseNodeEnv(raw?: string): AppConfig['nodeEnv'] {
@@ -41,6 +43,26 @@ export function loadConfig(): AppConfig {
       ? process.env.ENABLE_DEMO_AUTH === 'true'
       : nodeEnv !== 'production';
 
+  const appUrl = process.env.APP_URL || '';
+
+  // Build allowed origins list from APP_URL and FRONTEND_URL env vars.
+  // Supports comma-separated list in FRONTEND_URL for multiple origins.
+  const rawFrontendUrl = process.env.FRONTEND_URL || '';
+  const extraOrigins = rawFrontendUrl
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean);
+  const allowedOrigins = Array.from(
+    new Set([
+      ...(appUrl ? [appUrl] : []),
+      ...extraOrigins,
+      // Always allow localhost origins in non-production
+      ...(nodeEnv !== 'production'
+        ? ['http://localhost:3000', 'http://localhost:5173', 'http://127.0.0.1:3000']
+        : []),
+    ]),
+  );
+
   return {
     nodeEnv,
     port: Number(process.env.PORT) || 3000,
@@ -56,6 +78,8 @@ export function loadConfig(): AppConfig {
         ? process.env.RUN_EMBEDDED_WORKER === 'true'
         : nodeEnv !== 'production',
     workerPollIntervalMs: Number(process.env.WORKER_POLL_INTERVAL_MS) || 15_000,
+    appUrl,
+    allowedOrigins,
   };
 }
 

@@ -25,6 +25,10 @@ services:
         value: "5242880"
       - key: ACCOUNT_STORAGE_QUOTA_BYTES
         value: "104857600"
+      - key: APP_URL
+        sync: false
+      - key: FRONTEND_URL
+        sync: false
       - key: RUN_EMBEDDED_WORKER
         value: "true"
       - key: WORKER_POLL_INTERVAL_MS
