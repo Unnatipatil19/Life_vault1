@@ -4,7 +4,7 @@ services:
     runtime: node
     rootDir: .
     buildCommand: npm install && npm run build
-    startCommand: npm start
+    startCommand: npx tsx server.ts
     autoDeploy: true
     envVars:
       - key: NODE_ENV
@@ -18,7 +18,7 @@ services:
       - key: SESSION_SECRET
         generateValue: true
       - key: ENABLE_DEMO_AUTH
-        value: "false"
+        value: "true"
       - key: UPLOADS_DIR
         value: "./data/uploads"
       - key: MAX_UPLOAD_BYTES
