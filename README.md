@@ -34,3 +34,23 @@ A private, personal memory archive combining a digital diary, chronological time
 - `src/` — React SPA frontend
 - `tests/` — Unit and MongoDB-backed integration/security tests
 - `docs/` — Architecture, requirements, API contract, database, security, and operational docs (`docs/CONTEXT.md`, `docs/API_CONTRACT.md`, `docs/DEPLOYMENT.md`)
+
+**Note:** There is **no "backend" directory**. The root directory contains both frontend and backend. Entry point is `server.ts` at the root level.
+
+## Deployment
+
+### Quick Fix for "backend directory not found" Error
+Set deployment **Root Directory** to `.` (current directory) or leave blank, **NOT** `backend`.
+
+### Configuration
+- **Build Command:** `npm install && npm run build`
+- **Start Command:** `npm start`
+- **Health Check:** `GET /api/health`
+
+See **[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)** for complete deployment guide including:
+- Platform-specific configuration (Render, Railway, Heroku, AWS, Docker)
+- MongoDB Atlas setup
+- Environment variables
+- Worker process options
+- Cloud storage integration
+- Scaling and monitoring

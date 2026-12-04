@@ -1,5 +1,11 @@
 # LifeVault — Changelog
 
+## [2026-12-04 — Session 2]
+### Added
+- Created `docs/MEMORY.md` as compact working memory for future AI sessions.
+- Verified full backend via API smoke tests: health, demo auth, memories CRUD, capsule UTC gate, reminders, gallery, admin RBAC, session revocation, optimistic concurrency (409), unauthorized access (401/403).
+- All 15 unit and integration tests pass (0 failures).
+
 ## [2026-12-04]
 ### Added
 - Created `/docs` persistent AI context system (`CONTEXT.md`, `REQUIREMENTS.md`, `ARCHITECTURE.md`, `API_CONTRACT.md`, `DATABASE.md`, `DECISIONS.md`, `BUSINESS_RULES.md`, `SECURITY.md`, `ERROR_HANDLING.md`, `VALIDATION.md`, `TESTING.md`, `DEPLOYMENT.md`, `CHANGELOG.md`, `TODO.md`).

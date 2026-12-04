@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: lifevault-api
+    runtime: node
+    rootDir: .
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3000
+      - key: TRUST_PROXY
+        value: "true"
+      - key: MONGODB_URI
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: ENABLE_DEMO_AUTH
+        value: "false"
+      - key: UPLOADS_DIR
+        value: "./data/uploads"
+      - key: MAX_UPLOAD_BYTES
+        value: "5242880"
+      - key: ACCOUNT_STORAGE_QUOTA_BYTES
+        value: "104857600"
+      - key: RUN_EMBEDDED_WORKER
+        value: "true"
+      - key: WORKER_POLL_INTERVAL_MS
+        value: "15000"
+    healthCheckPath: /api/health
